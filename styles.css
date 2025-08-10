@@ -1,137 +1,127 @@
+:root {
+  /* Color, spacing, radius system: update here to theme entire UI */
+  --window-bg: rgba(34, 44, 56, 0.93);
+  --window-radius: 16px;
+  --window-shadow: 0 8px 32px #0008;
+  --widget-font: "Segoe UI", sans-serif;
+  --widget-text: #e1edff;
+  --header-font-size: 1.18rem;
+  --header-weight: 600;
+  --header-sep: #344355;
+  --header-bg: #2d3344;
+  --header-radius: 8px 8px 0 0;
+  --button-bg: #3b4a6a;
+  --button-hover-bg: #5a79b7;
+  --button-radius: 8px;
+  --button-font-weight: 600;
+  --button-font-size: 1rem;
+  --button-padding: 8px 16px;
+  --button-color: #d5dffe;
+  --accent: #60a5fa;
+  --calendar-today-bg: #33527e;
+  --calendar-weekday: #85a0c0;
+}
+
+/* --- Basic page and backgrounds --- */
 body {
-  font-family: "Segoe UI", sans-serif;
+  font-family: var(--widget-font);
   height: 100vh;
   margin: 0;
-  /* Simulate dusk room scene */
   background: linear-gradient(135deg, #23283a 85%, #6e7b99 100%);
 }
-#bgbox-window {
-  width: 360px;
-  background: #222c38cc;
-  border-radius: 12px;
-  padding: 16px 20px 20px 20px;
-  position: absolute;
-  top: 120px;
-  left: 120px;
-  z-index: 50;
-  box-shadow: 0 4px 32px #0008;
-  font-family: "Segoe UI", sans-serif;
-  color: #cde1f7;
-}
 
-#bgbox-window .window-header {
-  cursor: move;
-  font-weight: 600;
-  font-size: 1.1rem;
-  margin-bottom: 12px;
-  padding-bottom: 6px;
-  border-bottom: 1px solid #456;
-}
-
-.bg-option-group {
-  display: flex;
-  gap: 12px;
-  flex-wrap: wrap;
-  padding-bottom: 14px;
-  border-bottom: 1px solid #445566;
-  margin-bottom: 12px;
-}
-
-.bg-option {
-  width: 80px;
-  height: 60px;
-  border-radius: 10px;
-  overflow: hidden;
-  cursor: pointer;
-  box-shadow: 0 0 6px #000000aa;
-  border: 2px solid transparent;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  position: relative;
-}
-
-.bg-option.selected {
-  border: 3px solid #60a5fa;
-  box-shadow: 0 0 10px #60a5facc;
-}
-
-.bg-option img {
-  max-width: 100%;
-  max-height: 100%;
-  user-select: none;
-  pointer-events: none;
-}
-
-.bg-option.video::after {
-  content: "▶"; /* play icon */
-  position: absolute;
-  right: 7px;
-  bottom: 6px;
-  color: #60a5fa;
-  font-size: 16px;
-}
-
-.buttons-row {
-  display: flex;
-  justify-content: flex-end;
-  gap: 10px;
-  margin-top: 10px;
-}
-
-button {
-  cursor: pointer;
-  background-color: #3b4a6a;
-  color: #d5dffe;
-  border: none;
-  border-radius: 8px;
-  padding: 8px 16px;
-  font-weight: 600;
-  transition: background-color 0.3s;
-}
-button:hover {
-  background-color: #5a79b7;
-}
-
-#bg-video {
-  position: fixed;
-  top: 0;
-  left: 0;
-  min-width: 100vw;
-  min-height: 100vh;
-  object-fit: cover;
-  z-index: -1; /* Keeps it in the background */
-  pointer-events: none; /* Prevents interaction */
-}
-
+/* --- Unified window frame --- */
 .window {
-  width: 340px;
-  background: #222c38cc;
-  border-radius: 12px;
+  background: var(--window-bg);
+  border-radius: var(--window-radius);
+  box-shadow: var(--window-shadow);
+  color: var(--widget-text);
+  font-family: var(--widget-font);
+  min-width: 280px;
   position: absolute;
-  top: 100px;
-  left: 100px;
-  z-index: 10;
-  box-shadow: 0 4px 32px #0005;
   padding: 24px 24px 16px 24px;
+  z-index: 10;
   transition: box-shadow 0.3s;
 }
 .window.hidden {
   display: none;
 }
+
+/* --- Window header for all widgets --- */
 .window-header {
-  height: 28px;
-  cursor: move;
-  background: #2d3344;
-  border-radius: 8px 8px 0 0;
-  margin: -24px -24px 16px -24px;
-  padding-left: 12px;
   display: flex;
   align-items: center;
+  font-size: var(--header-font-size);
+  font-weight: var(--header-weight);
+  background: var(--header-bg);
+  border-radius: var(--header-radius);
+  padding: 8px 12px;
   color: #fff;
-  font-weight: bold;
-  letter-spacing: 0.2px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid var(--header-sep);
+  cursor: move;
 }
+
+/* --- Mac style window control buttons --- */
+.mac-buttons {
+  display: inline-flex;
+  gap: 7px;
+  margin-right: 12px;
+  vertical-align: middle;
+}
+.mac-btn {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  box-shadow: 0 0 1px #0002;
+  cursor: pointer;
+}
+.mac-btn.close {
+  background: #fc5753;
+}
+.mac-btn.minimize {
+  background: #fec643;
+}
+.mac-btn.maximize {
+  background: #30c951;
+}
+.mac-btn:hover {
+  outline: 2px solid #ffffff66;
+}
+
+/* --- Universal button styling --- */
+.button,
+button,
+.stopwatch-btn-row button {
+  background: var(--button-bg);
+  color: var(--button-color);
+  border: none;
+  border-radius: var(--button-radius);
+  padding: var(--button-padding);
+  font-weight: var(--button-font-weight);
+  font-size: var(--button-font-size);
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+.button:hover,
+button:hover,
+.stopwatch-btn-row button:hover {
+  background: var(--button-hover-bg);
+}
+
+/* --- Inputs and selects --- */
+input,
+select {
+  background: #23283a;
+  color: #fff;
+  border: none;
+  border-radius: 5px;
+  padding: 6px;
+  margin: 4px 0;
+}
+
+/* --- Dock (taskbar) consistency --- */
 #dock {
   position: fixed;
   bottom: 32px;
@@ -157,6 +147,8 @@ button:hover {
 #dock button:hover {
   background: #33405bcc;
 }
+
+/* --- Widgets fixed on edges --- */
 #clock-widget,
 #quote-widget {
   position: fixed;
@@ -177,19 +169,76 @@ button:hover {
   bottom: 120px;
   max-width: 320px;
 }
-/* Utilities */
-select,
-button,
-input[type="text"] {
-  background: #23283a;
-  color: #fff;
-  border: none;
-  border-radius: 5px;
-  padding: 6px;
-  margin: 4px 0;
+
+/* --- Background video --- */
+#bg-video {
+  position: fixed;
+  top: 0;
+  left: 0;
+  min-width: 100vw;
+  min-height: 100vh;
+  object-fit: cover;
+  z-index: -1;
+  pointer-events: none;
 }
-button {
-  font-weight: bold;
+
+/* --- Background changer box (inherits window styles) --- */
+#bgbox-window {
+  width: 360px;
+}
+.bg-option-group {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #445566;
+  margin-bottom: 12px;
+}
+.bg-option {
+  width: 80px;
+  height: 60px;
+  border-radius: 10px;
+  overflow: hidden;
+  cursor: pointer;
+  box-shadow: 0 0 6px #000000aa;
+  border: 2px solid transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+.bg-option.selected {
+  border: 3px solid var(--accent);
+  box-shadow: 0 0 10px #60a5facc;
+}
+.bg-option img {
+  max-width: 100%;
+  max-height: 100%;
+  user-select: none;
+  pointer-events: none;
+}
+.bg-option.video::after {
+  content: "▶";
+  position: absolute;
+  right: 7px;
+  bottom: 6px;
+  color: var(--accent);
+  font-size: 16px;
+}
+.buttons-row {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+/* --- Calendar (dynamic grid) --- */
+.calendar-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 4px;
 }
 .calendar-weekdays,
 .calendar-grid {
@@ -197,47 +246,31 @@ button {
   grid-template-columns: repeat(7, 1fr);
   gap: 2px;
 }
-
 .calendar-weekdays div {
   text-align: center;
   font-weight: 600;
-  color: #85a0c0;
+  color: var(--calendar-weekday);
   padding: 5px 0;
 }
-
 .calendar-grid div {
   text-align: center;
   padding: 10px 0;
-  background: none;
   color: #eee;
   border-radius: 6px;
   transition: background 0.2s;
 }
 .calendar-grid .today {
-  background: #33527e;
+  background: var(--calendar-today-bg);
   color: #fff;
   font-weight: bold;
 }
 
-/* Stopwatch specific styles */
+/* --- Stopwatch --- */
 #stopwatch-window {
   width: 320px;
-  border-radius: 16px;
-  background: rgba(34, 44, 56, 0.92);
-  box-shadow: 0 8px 32px #0008;
-  color: #e1edff;
   padding-top: 20px;
   padding-bottom: 20px;
-  font-family: "Segoe UI", sans-serif;
 }
-
-#stopwatch-window .window-header {
-  font-size: 1.18rem;
-  padding-bottom: 10px;
-  border-bottom: 1px solid #344355;
-  margin-bottom: 14px;
-}
-
 .stopwatch-digits {
   font-size: 2.5rem;
   font-family: "Roboto Mono", monospace;
@@ -246,7 +279,6 @@ button {
   text-align: center;
   letter-spacing: 2px;
 }
-
 .stopwatch-btn-row {
   display: flex;
   gap: 18px;
@@ -254,33 +286,8 @@ button {
   margin-bottom: 8px;
 }
 
-#start-btn {
-  background: #37e0b0;
-  color: #222c38;
-  border: none;
-  border-radius: 8px;
-  padding: 8px 28px;
-  font-size: 1.07rem;
-  font-weight: 620;
-  cursor: pointer;
-  transition: background 0.2s;
-}
-
-#reset-btn {
-  background: #d7dae2;
-  color: #363a45;
-  border: none;
-  border-radius: 8px;
-  padding: 8px 28px;
-  font-size: 1.07rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background 0.2s;
-}
-
-#start-btn:hover {
-  background: #2bcf9b;
-}
-#reset-btn:hover {
-  background: #a6aab6;
+/* --- Utilities --- */
+.calendar-weekdays,
+.calendar-grid {
+  user-select: none;
 }

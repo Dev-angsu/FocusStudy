@@ -291,3 +291,35 @@ select {
 .calendar-grid {
   user-select: none;
 }
+
+/* --- Mac Buttons --- */
+.mac-buttons {
+  display: inline-flex;
+  gap: 7px;
+  margin-right: 12px;
+  vertical-align: middle;
+}
+
+.mac-btn {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  margin-top: 2px;
+  box-shadow: 0 0 1px #0002;
+  cursor: pointer;
+}
+.mac-btn.close {
+  background: #fc5753;
+}
+.mac-btn.minimize {
+  background: #fec643;
+}
+.mac-btn.maximize {
+  background: #30c951;
+}
+
+/* Optional: hover effect */
+.mac-btn:hover {
+  outline: 2px solid #ffffff66;
+}

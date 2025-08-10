@@ -95,6 +95,16 @@ function msToTime(ms) {
     sec
   );
 }
+
+function toggleVideo() {
+  var video = document.getElementById("background-video");
+  if (video.paused) {
+    video.play();
+  } else {
+    video.pause();
+  }
+}
+
 let selectedBg = "chill.mp4"; // default for video option
 
 function selectBgOption(el, bg) {
@@ -140,4 +150,50 @@ function applyBgChange() {
 function removeBgVideo() {
   const oldVid = document.getElementById("bg-video");
   if (oldVid) oldVid.parentNode.removeChild(oldVid);
+}
+
+// Basic close for current window
+document.querySelectorAll(".mac-btn.close").forEach((btn) => {
+  btn.onclick = function () {
+    btn.closest(".window").classList.add("hidden");
+  };
+});
+
+// Minimize or maximize actions can be added similarly
+
+//quotes
+$.ajax({
+  method: "GET",
+  url: "https://api.api-ninjas.com/v1/quotes",
+  headers: { "X-Api-Key": "RclWb7fTta2IW9Fsiv5WxQ==UPqkUy8DkF1gaI5p" },
+  contentType: "application/json",
+  success: function (result) {
+    console.log(result);
+  },
+  error: function ajaxError(jqXHR) {
+    console.error("Error: ", jqXHR.responseText);
+  },
+});
+
+let windowOpens = {}; // Track if opened to position only the first time
+
+function toggleWindow(id) {
+  const win = document.getElementById(id);
+
+  if (win.classList.contains("hidden")) {
+    // Open (and reposition if first time)
+    if (!windowOpens[id]) {
+      // Example: open at increasingly staggered positions
+      const baseTop = 100,
+        baseLeft = 100,
+        offset = 40;
+      let openCount = Object.keys(windowOpens).length;
+      win.style.top = baseTop + offset * openCount + "px";
+      win.style.left = baseLeft + offset * openCount + "px";
+      windowOpens[id] = true;
+    }
+    win.classList.remove("hidden");
+  } else {
+    win.classList.add("hidden");
+  }
 }

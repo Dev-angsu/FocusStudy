@@ -4,17 +4,25 @@
     <meta charset="UTF-8" />
     <title>Study Desk UI</title>
     <link rel="stylesheet" href="styles.css" />
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
   </head>
   <body>
     <div id="bgbox-window" class="window hidden">
-      <div class="window-header">Change Background</div>
+      <div class="window-header">
+        <span class="mac-buttons">
+          <span class="mac-btn close"></span>
+          <span class="mac-btn minimize"></span>
+          <span class="mac-btn maximize"></span>
+        </span>
+        Background
+      </div>
       <div class="bg-option-group">
         <!-- Other image options here -->
         <div
           class="bg-option video selected"
           onclick="selectBgOption(this, 'chill.mp4')"
         >
-          <img src="chill-thumb.jpg" alt="Rain Video" />
+          <img src="chill-thumb.jpg" alt="Chill Video" />
         </div>
       </div>
       <div class="buttons-row">
@@ -23,13 +31,16 @@
       </div>
     </div>
 
-    <video id="bg-video" autoplay muted loop playsinline>
-      <source src="270983_large.mp4" type="video/mp4" />
-      <!-- Add more <source> tags for different formats if needed -->
-    </video>
     <!-- Stopwatch Window -->
     <div id="stopwatch-window" class="window hidden">
-      <div class="window-header">Stopwatch</div>
+      <div class="window-header">
+        <span class="mac-buttons">
+          <span class="mac-btn close"></span>
+          <span class="mac-btn minimize"></span>
+          <span class="mac-btn maximize"></span>
+        </span>
+        Stopwatch
+      </div>
       <label style="font-weight: 500; font-size: 1.07rem; margin-bottom: 1px">
         Subject:
         <select id="subject-select" style="margin-left: 5px">
@@ -51,7 +62,14 @@
 
     <!-- Calendar Window -->
     <div id="calendar-window" class="window hidden">
-      <div class="window-header">Calendar</div>
+      <div class="window-header">
+        <span class="mac-buttons">
+          <span class="mac-btn close"></span>
+          <span class="mac-btn minimize"></span>
+          <span class="mac-btn maximize"></span>
+        </span>
+        Calendar
+      </div>
       <div class="calendar-controls">
         <button id="prev-month">‹</button>
         <span id="month-year"></span>
@@ -75,9 +93,16 @@
     <div id="clock-widget"></div>
     <!-- Quote -->
     <div id="quote-widget">
-      Start where you are. Use what you have. Do what you can. – Arthur Ashe
+      <blockquote id="quoteText" style="font-size: 1.2em; color: #333">
+        Loading quote...
+      </blockquote>
+      <cite
+        id="quoteAuthor"
+        style="display: block; margin-top: 8px; color: #666"
+      ></cite>
     </div>
     <script src="function.js"></script>
     <script src="calender.js"></script>
+    <script src="quotes.js"></script>
   </body>
 </html>

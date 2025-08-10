@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Study Desk UI</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div id="bgbox-window" class="window hidden">
+      <div class="window-header">Change Background</div>
+      <div class="bg-option-group">
+        <!-- Other image options here -->
+        <div
+          class="bg-option video selected"
+          onclick="selectBgOption(this, 'chill.mp4')"
+        >
+          <img src="chill-thumb.jpg" alt="Rain Video" />
+        </div>
+      </div>
+      <div class="buttons-row">
+        <button onclick="applyBgChange()">Apply</button>
+        <button onclick="toggleWindow('bgbox-window')">Cancel</button>
+      </div>
+    </div>
+
+    <video id="bg-video" autoplay muted loop playsinline>
+      <source src="270983_large.mp4" type="video/mp4" />
+      <!-- Add more <source> tags for different formats if needed -->
+    </video>
+    <!-- Stopwatch Window -->
+    <div id="stopwatch-window" class="window hidden">
+      <div class="window-header">Stopwatch</div>
+      <label style="font-weight: 500; font-size: 1.07rem; margin-bottom: 1px">
+        Subject:
+        <select id="subject-select" style="margin-left: 5px">
+          <option>English</option>
+          <option>Math</option>
+          <option>Science</option>
+        </select>
+      </label>
+      <div id="stopwatch-time" class="stopwatch-digits">00:00:00</div>
+      <div class="stopwatch-btn-row">
+        <button id="start-btn" onclick="startStopwatch()">Start</button>
+        <button id="reset-btn" onclick="resetStopwatch()">Reset</button>
+      </div>
+      <div style="margin-top: 12px">
+        <span style="opacity: 0.7">Total today:</span>
+        <span id="stopwatch-total" style="font-weight: 600">00:00:00</span>
+      </div>
+    </div>
+
+    <!-- Calendar Window -->
+    <div id="calendar-window" class="window hidden">
+      <div class="window-header">Calendar</div>
+      <div class="calendar-controls">
+        <button id="prev-month">‹</button>
+        <span id="month-year"></span>
+        <button id="next-month">›</button>
+      </div>
+      <div class="calendar-weekdays"></div>
+      <div class="calendar-grid"></div>
+      <!-- This will be a grid, not a list -->
+    </div>
+
+    <!-- Add other windows here as needed -->
+
+    <!-- Dock/Bottom Bar -->
+    <div id="dock">
+      <button onclick="toggleWindow('stopwatch-window')">⏱️</button>
+      <button onclick="toggleWindow('calendar-window')">📅</button>
+      <button onclick="toggleWindow('bgbox-window')">🖼️</button>
+      <!-- Add more buttons as needed -->
+    </div>
+    <!-- Clock -->
+    <div id="clock-widget"></div>
+    <!-- Quote -->
+    <div id="quote-widget">
+      Start where you are. Use what you have. Do what you can. – Arthur Ashe
+    </div>
+    <script src="function.js"></script>
+    <script src="calender.js"></script>
+  </body>
+</html>

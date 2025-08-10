@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Google Sign-In Demo</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: #0f1724;
+        color: #e6eef6;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        height: 100vh;
+        margin: 0;
+      }
+      h1 {
+        margin-bottom: 20px;
+      }
+      #user-info {
+        margin-top: 20px;
+        text-align: center;
+      }
+      img {
+        border-radius: 50%;
+      }
+      .hidden {
+        display: none;
+      }
+    </style>
+    <!-- Load Google Identity Services SDK -->
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+  </head>
+  <body>
+    <h1>Sign in with Google</h1>
+
+    <!-- Google Sign-In button -->
+    <div
+      id="g_id_onload"
+      data-client_id="YOUR_GOOGLE_CLIENT_ID"
+      data-context="signin"
+      data-ux_mode="popup"
+      data-callback="handleCredentialResponse"
+      data-auto_prompt="false"
+    ></div>
+
+    <div
+      class="g_id_signin"
+      data-type="standard"
+      data-shape="rectangular"
+      data-theme="outline"
+      data-text="signin_with"
+      data-size="large"
+      data-logo_alignment="left"
+    ></div>
+
+    <div id="user-info" class="hidden">
+      <img
+        id="user-pic"
+        src=""
+        width="80"
+        height="80"
+        alt="Profile Picture"
+      /><br />
+      <strong id="user-name"></strong><br />
+      <span id="user-email"></span>
+    </div>
+
+    <script>
+      // Handle the ID token returned from Google
+      function handleCredentialResponse(response) {
+        // Decode JWT payload
+        const payload = JSON.parse(atob(response.credential.split(".")[1]));
+        document.getElementById("user-pic").src = payload.picture;
+        document.getElementById("user-name").textContent = payload.name;
+        document.getElementById("user-email").textContent = payload.email;
+        document.getElementById("user-info").classList.remove("hidden");
+
+        console.log("Google ID Token:", response.credential);
+        // In production, send this token to your backend for verification
+      }
+    </script>
+  </body>
+</html>
